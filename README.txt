@@ -1,5 +1,5 @@
 =====================================================================
- SILVER MOD LOADER  v0.0.1 Alpha
+ SILVER MOD LOADER  v0.0.2 Alpha
  A mod loader for Patience Balls Demo (Steam, Windows 64-bit)
 =====================================================================
 
@@ -149,6 +149,14 @@ the text "This is doggo!". Type it again to hide it.
  6. TROUBLESHOOTING
 ---------------------------------------------------------------------
 
+  Game crashes right at startup ("Crash!!!" in the console, and the
+  stack trace mentions WINHTTP)
+    -> Doorstop's winhttp.dll is too old. Download the latest
+       UnityDoorstop 4.x release (4.4.0 or newer) and replace
+       winhttp.dll in the game folder. Keep the doorstop_config.ini from
+       this zip. If it still crashes, rename Doorstop's DLL to
+       version.dll or dxgi.dll instead (only one of them, never two).
+
   Game starts but no mods load
     -> winhttp.dll or doorstop_config.ini is missing or in the wrong
        folder (they must be next to the game's .exe). Some antivirus
@@ -218,7 +226,8 @@ the text "This is doggo!". Type it again to hide it.
     block modded runs from submitting scores. Don't use mods to cheat on
     leaderboards.
   * winhttp.dll is UnityDoorstop, a separate open-source project by
-    NeighTools. See its GitHub page for its license.
+    NeighTools. Use release 4.4.0 or newer: older ones can crash this
+    game at startup. See its GitHub page for its license.
   * libs\Harmony.dll is Harmony, a separate open-source library that
     lets mods patch game code. See its project page for its license.
   * Made for Patience Balls Demo only. It may not work with other games
@@ -234,7 +243,9 @@ the text "This is doggo!". Type it again to hide it.
     Framework is refused with:
         [SilverLauncher]: Error loading Mod "id" Reason: Mod is built
         for .NET 6.0 But .netstandard2.1 is Expected
-    (.NET Standard 2.0 also works.)
+    (.NET Standard 2.0 also works. .NET Core 1.1, 2.2 and 3.0 are accepted
+    too, with a warning: they only load if the mod uses APIs that the
+    game's Unity version provides.)
   * Reference SilverModLoader.dll and the Unity DLLs from the game's
     Managed folder, with  <Private>False</Private>  so they are NOT
     copied next to your mod.
